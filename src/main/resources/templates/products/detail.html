@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${product.name}">Product Detail</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<nav class="navbar">
+    <a class="brand" th:href="@{/}">Modern MVC</a>
+    <div class="nav-links">
+        <a th:href="@{/products}">Products</a>
+        <a th:href="@{/products/new}">New Product</a>
+    </div>
+</nav>
+
+<main class="container narrow">
+    <div class="alert success" th:if="${successMessage}" th:text="${successMessage}"></div>
+
+    <article class="card detail-card">
+        <div class="detail-top">
+            <div>
+                <p class="eyebrow" th:text="${product.sku}">SKU</p>
+                <h1 th:text="${product.name}">Product name</h1>
+            </div>
+            <span th:classappend="${product.active} ? 'status-active' : 'status-inactive'"
+                  class="status"
+                  th:text="${product.active} ? 'Active' : 'Inactive'">Active</span>
+        </div>
+
+        <p class="description" th:text="${product.description ?: 'No description available.'}">
+            Product description
+        </p>
+
+        <dl class="detail-grid">
+            <div>
+                <dt>Price</dt>
+                <dd th:text="|₹${product.price}|">₹0.00</dd>
+            </div>
+            <div>
+                <dt>Stock</dt>
+                <dd th:text="${product.stockQuantity}">0</dd>
+            </div>
+            <div>
+                <dt>Created</dt>
+                <dd th:text="${product.createdAt}">Created at</dd>
+            </div>
+            <div>
+                <dt>Updated</dt>
+                <dd th:text="${product.updatedAt}">Updated at</dd>
+            </div>
+        </dl>
+
+        <div class="actions">
+            <a class="btn primary" th:href="@{/products/{id}/edit(id=${product.id})}">Edit Product</a>
+            <a class="btn ghost" th:href="@{/products}">Back to Products</a>
+        </div>
+    </article>
+</main>
+</body>
+</html>

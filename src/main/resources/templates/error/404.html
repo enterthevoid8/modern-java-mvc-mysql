@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title ?: 'Not found'}">Not found</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<nav class="navbar">
+    <a class="brand" th:href="@{/}">Modern MVC</a>
+    <div class="nav-links">
+        <a th:href="@{/products}">Products</a>
+    </div>
+</nav>
+
+<main class="container narrow">
+    <section class="card empty-state">
+        <h1 th:text="${title ?: 'Not found'}">Not found</h1>
+        <p th:text="${message ?: 'The requested resource could not be found.'}">Message</p>
+        <a class="btn primary" th:href="@{/products}">Go to Products</a>
+    </section>
+</main>
+</body>
+</html>

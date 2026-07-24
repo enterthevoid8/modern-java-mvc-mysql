@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<nav class="navbar">
+    <a class="brand" th:href="@{/}">Modern MVC</a>
+    <div class="nav-links">
+        <a th:href="@{/products}">Products</a>
+        <a th:href="@{/products/new}">New Product</a>
+    </div>
+</nav>
+
+<main class="container">
+    <div class="page-header">
+        <div>
+            <p class="eyebrow">Inventory</p>
+            <h1>Products</h1>
+        </div>
+        <a class="btn primary" th:href="@{/products/new}">+ New Product</a>
+    </div>
+
+    <div class="alert success" th:if="${successMessage}" th:text="${successMessage}"></div>
+
+    <form class="search-bar" th:action="@{/products}" method="get">
+        <input type="search" name="keyword" placeholder="Search by name or SKU" th:value="${keyword}">
+        <button class="btn secondary" type="submit">Search</button>
+        <a class="btn ghost" th:href="@{/products}">Reset</a>
+    </form>
+
+    <section class="card">
+        <div class="table-wrapper" th:if="${products.totalElements > 0}">
+            <table>
+                <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>SKU</th>
+                    <th>Price</th>
+                    <th>Stock</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="product : ${products.content}">
+                    <td>
+                        <a class="strong-link" th:href="@{/products/{id}(id=${product.id})}" th:text="${product.name}">Product</a>
+                    </td>
+                    <td th:text="${product.sku}">SKU</td>
+                    <td th:text="|₹${product.price}|">₹0.00</td>
+                    <td th:text="${product.stockQuantity}">0</td>
+                    <td>
+                        <span th:classappend="${product.active} ? 'status-active' : 'status-inactive'"
+                              class="status"
+                              th:text="${product.active} ? 'Active' : 'Inactive'">Active</span>
+                    </td>
+                    <td class="row-actions">
+                        <a th:href="@{/products/{id}/edit(id=${product.id})}">Edit</a>
+                        <form th:action="@{/products/{id}/delete(id=${product.id})}" method="post"
+                              onsubmit="return confirm('Delete this product?');">
+                            <button type="submit" class="link-button danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="empty-state" th:if="${products.totalElements == 0}">
+            <h2>No products found</h2>
+            <p>Create your first product or try a different search keyword.</p>
+            <a class="btn primary" th:href="@{/products/new}">Create Product</a>
+        </div>
+    </section>
+
+    <nav class="pagination" th:if="${products.totalPages > 1}">
+        <a th:classappend="${products.first} ? 'disabled'"
+           th:href="@{/products(page=${products.number - 1}, keyword=${keyword})}">Previous</a>
+
+        <a th:each="pageNumber : ${#numbers.sequence(0, products.totalPages - 1)}"
+           th:classappend="${pageNumber == products.number} ? 'active'"
+           th:href="@{/products(page=${pageNumber}, keyword=${keyword})}"
+           th:text="${pageNumber + 1}">1</a>
+
+        <a th:classappend="${products.last} ? 'disabled'"
+           th:href="@{/products(page=${products.number + 1}, keyword=${keyword})}">Next</a>
+    </nav>
+</main>
+</body>
+</html>

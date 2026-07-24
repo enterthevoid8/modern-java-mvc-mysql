@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Java MVC MySQL</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<nav class="navbar">
+    <a class="brand" th:href="@{/}">Modern MVC</a>
+    <div class="nav-links">
+        <a th:href="@{/products}">Products</a>
+        <a th:href="@{/actuator/health}">Health</a>
+    </div>
+</nav>
+
+<main class="container hero">
+    <section class="hero-card">
+        <p class="eyebrow">Spring Boot MVC + MySQL</p>
+        <h1>Modern Java Web MVC Project</h1>
+        <p>
+            A clean server-rendered CRUD application using Spring Boot MVC, Thymeleaf,
+            Spring Data JPA, Flyway migrations, validation, and MySQL.
+        </p>
+        <div class="actions">
+            <a class="btn primary" th:href="@{/products}">View Products</a>
+            <a class="btn secondary" th:href="@{/products/new}">Create Product</a>
+        </div>
+    </section>
+</main>
+</body>
+</html>

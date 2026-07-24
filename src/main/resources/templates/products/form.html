@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${pageTitle}">Product Form</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<nav class="navbar">
+    <a class="brand" th:href="@{/}">Modern MVC</a>
+    <div class="nav-links">
+        <a th:href="@{/products}">Products</a>
+    </div>
+</nav>
+
+<main class="container narrow">
+    <div class="page-header">
+        <div>
+            <p class="eyebrow">Product</p>
+            <h1 th:text="${pageTitle}">Create Product</h1>
+        </div>
+    </div>
+
+    <form class="card form-card" th:action="${formAction}" th:object="${product}" method="post">
+        <div class="form-grid">
+            <label>
+                Name
+                <input type="text" th:field="*{name}" placeholder="Mechanical Keyboard">
+                <span class="field-error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span>
+            </label>
+
+            <label>
+                SKU
+                <input type="text" th:field="*{sku}" placeholder="KEY-MECH-001">
+                <span class="field-error" th:if="${#fields.hasErrors('sku')}" th:errors="*{sku}"></span>
+            </label>
+
+            <label>
+                Price
+                <input type="number" th:field="*{price}" min="0" step="0.01" placeholder="4999.00">
+                <span class="field-error" th:if="${#fields.hasErrors('price')}" th:errors="*{price}"></span>
+            </label>
+
+            <label>
+                Stock Quantity
+                <input type="number" th:field="*{stockQuantity}" min="0" step="1" placeholder="10">
+                <span class="field-error" th:if="${#fields.hasErrors('stockQuantity')}" th:errors="*{stockQuantity}"></span>
+            </label>
+        </div>
+
+        <label>
+            Description
+            <textarea th:field="*{description}" rows="5" placeholder="Short product description"></textarea>
+            <span class="field-error" th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></span>
+        </label>
+
+        <label class="checkbox-row">
+            <input type="checkbox" th:field="*{active}">
+            Active product
+        </label>
+
+        <div class="actions">
+            <button type="submit" class="btn primary">Save Product</button>
+            <a class="btn ghost" th:href="@{/products}">Cancel</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>
